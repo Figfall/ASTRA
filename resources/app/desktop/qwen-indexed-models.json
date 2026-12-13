@@ -1,0 +1,262 @@
+{
+  "common": {
+    "weights/shared-speech.gguf": {
+      "size": 143819840
+    },
+    "weights/shared-text-embedding.gguf": {
+      "size": 622342528
+    },
+    "weights/shared-speech-contiguous-aliases.bin": {
+      "size": 18969304
+    }
+  },
+  "customvoice": {
+    "customvoice/config.json": {
+      "size": 3564,
+      "sha256": "085f90e7dbc5c3e35e661c4df4a1f6f7a34126bb25b9cb47e6e77ce29ed3a65d"
+    },
+    "customvoice/generation_config.json": {
+      "size": 245,
+      "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    },
+    "customvoice/merges.txt": {
+      "size": 1671839
+    },
+    "customvoice/preprocessor_config.json": {
+      "size": 127,
+      "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    },
+    "customvoice/qwen3_tts.json": {
+      "size": 13677,
+      "sha256": "1f2e8a3a027be129c050844f8fcb1eaa9c5ab003d0d758d30349068c4e8a1d3c"
+    },
+    "customvoice/tokenizer_config.json": {
+      "size": 5166,
+      "sha256": "7cd8c1a2f624659aeab67415203dbd689e29050231872851e43c4b2c8f6a54b9"
+    },
+    "customvoice/vocab.json": {
+      "size": 2776833
+    },
+    "weights/customvoice-main.safetensors.index.json": {
+      "size": 30575,
+      "sha256": "4ef72c5f590ab6f5ea7fdad1ffcba1d3339d199d054d942734c7905eadc68435"
+    },
+    "weights/customvoice-speech.gguf": {
+      "size": 144718816
+    },
+    "weights/customvoice-speech.safetensors.index.json": {
+      "size": 42465,
+      "sha256": "ce32de49615b705910ac0e7cf1c4bd09184881720b829d7da370c875801e19ed"
+    },
+    "weights/customvoice-talker.gguf": {
+      "size": 1189310400
+    },
+    "customvoice/speech_tokenizer/config.json": {
+      "size": 2336,
+      "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    },
+    "customvoice/speech_tokenizer/configuration.json": {
+      "size": 76,
+      "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    },
+    "customvoice/speech_tokenizer/preprocessor_config.json": {
+      "size": 234,
+      "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    }
+  },
+  "reference": {
+    "reference/.gitattributes": {
+      "size": 1519
+    },
+    "reference/config.json": {
+      "size": 3295,
+      "sha256": "b4263df4bcda527da7b0416f4bc0b03d94a4cd017170ce634b5260fc7cc3c5cf"
+    },
+    "reference/generation_config.json": {
+      "size": 245,
+      "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    },
+    "reference/merges.txt": {
+      "size": 1671839
+    },
+    "reference/preprocessor_config.json": {
+      "size": 127,
+      "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    },
+    "reference/qwen3_tts.json": {
+      "size": 11647,
+      "sha256": "3ccc2c322d17d77f7cf8c32c3cefcdd468c4c8da30ab6cbf5570ca20a3c2a5f8"
+    },
+    "reference/README.md": {
+      "size": 57817
+    },
+    "reference/tokenizer_config.json": {
+      "size": 7344,
+      "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    },
+    "reference/vocab.json": {
+      "size": 2776833
+    },
+    "weights/reference-main.safetensors.index.json": {
+      "size": 35757,
+      "sha256": "d0a9c90dcc38280ed2e2d145aa4a7f00bced1957b4d9982c177df7546a3d3b9b"
+    },
+    "weights/reference-speech.gguf": {
+      "size": 76889056
+    },
+    "weights/reference-speech.safetensors.index.json": {
+      "size": 42245,
+      "sha256": "602bd989eb861c781d1330f4c922e927e822f9dcccb7d0c19b66add28755a661"
+    },
+    "weights/reference-talker.gguf": {
+      "size": 1794945920
+    },
+    "reference/speech_tokenizer/config.json": {
+      "size": 2336,
+      "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    },
+    "reference/speech_tokenizer/configuration.json": {
+      "size": 76,
+      "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    },
+    "reference/speech_tokenizer/preprocessor_config.json": {
+      "size": 234,
+      "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    }
+  },
+  "referenceSharing": {
+    "specification": {
+      "size": 11677,
+      "sha256": "548de5b83ee9adda18d8177500610f455569f64d7b47e5bc45e8818c602a7377"
+    },
+    "files": [
+      "speech_tokenizer/config.json",
+      "vocab.json",
+      "generation_config.json",
+      "merges.txt"
+    ]
+  },
+  "packed": {
+    "common": {
+      "weights/shared-text-embedding.astemb": {
+        "size": 436922176
+      }
+    },
+    "customvoice": {
+      "customvoice/qwen3_tts.astemb.json": {
+        "size": 18386,
+        "sha256": "be46a5d83bec64c8669c8a3a8acafedcb200037ab879eeecf4d37b37a7313e1a"
+      },
+      "weights/customvoice-main.astemb.safetensors.index.json": {
+        "size": 32924,
+        "sha256": "527c9bf39da47d5900ad991902923ae9bb4d1abb3d45f4fd9823157423b3dd30"
+      }
+    },
+    "reference": {
+      "reference/qwen3_tts.astemb.json": {
+        "size": 15903,
+        "sha256": "f040cdd3a754b8283f161cec04c651cfdec35c9f71c0ebe229d7e3362609d930"
+      },
+      "weights/reference-main.astemb.safetensors.index.json": {
+        "size": 38574,
+        "sha256": "41e2b9e2ddb2ea9c64a89e789195b70a0930f538b440ed3a99a66d5a8d22cb00"
+      }
+    }
+  },
+  "tensorShards": {
+    "files": {
+      "weights/customvoice-speech.gguf": {
+        "file": "weights/customvoice-speech.astgguf",
+        "size": 102046024
+      },
+      "weights/shared-speech.gguf": {
+        "file": "weights/shared-speech.astgguf",
+        "size": 103930732
+      },
+      "weights/customvoice-talker.gguf": {
+        "file": "weights/customvoice-talker.astgguf",
+        "size": 835282773
+      },
+      "weights/reference-talker.gguf": {
+        "file": "weights/reference-talker.astgguf",
+        "size": 1747922978
+      }
+    },
+    "customvoice": {
+      "weights/customvoice-main.astgguf.safetensors.index.json": {
+        "size": 31713,
+        "sha256": "5cf70e83c145f24cda86f688f08d56d4fe341b6e60bac63f50134a0ad6e7d1e4"
+      },
+      "weights/customvoice-speech.astgguf.safetensors.index.json": {
+        "size": 43546,
+        "sha256": "97a5d8603113b6e34d25674d79a85e98a526093a3ace4fac3a1c2201520e99a1"
+      },
+      "customvoice/qwen3_tts.astgguf.json": {
+        "size": 18395,
+        "sha256": "9b0f203ebd87dd32bcd080a8ecdf8f629391571c75a638301e07906774aeed76"
+      }
+    },
+    "reference": {
+      "weights/reference-main.astgguf.safetensors.index.json": {
+        "size": 37129,
+        "sha256": "0ce403dae911a4bb24074a1a3cc042ccceef31e8a7f30a89b454e69d57c9b7d7"
+      },
+      "weights/reference-speech.astgguf.safetensors.index.json": {
+        "size": 42996,
+        "sha256": "0786bc8cd59dd5b1fbdcda17a588667285218431a24f9008012e4eee92694050"
+      },
+      "reference/qwen3_tts.astgguf.json": {
+        "size": 15912,
+        "sha256": "0e450030cddd1449eb1b17d2a04bebe5dcc3f7cea8df030fbeecde603e7371a0"
+      }
+    }
+  },
+  "prefetchedTensorShards": {
+    "files": {
+      "weights/customvoice-speech.gguf": {
+        "file": "weights/customvoice-speech.astgguf",
+        "size": 97912978
+      },
+      "weights/shared-speech.gguf": {
+        "file": "weights/shared-speech.astgguf",
+        "size": 103930732
+      },
+      "weights/customvoice-talker.gguf": {
+        "file": "weights/customvoice-talker.astgguf",
+        "size": 800325297
+      },
+      "weights/reference-talker.gguf": {
+        "file": "weights/reference-talker.astgguf",
+        "size": 1747922978
+      }
+    },
+    "customvoice": {
+      "weights/customvoice-main.astgguf.safetensors.index.json": {
+        "size": 31713,
+        "sha256": "5cf70e83c145f24cda86f688f08d56d4fe341b6e60bac63f50134a0ad6e7d1e4"
+      },
+      "weights/customvoice-speech.astgguf.safetensors.index.json": {
+        "size": 43546,
+        "sha256": "97a5d8603113b6e34d25674d79a85e98a526093a3ace4fac3a1c2201520e99a1"
+      },
+      "customvoice/qwen3_tts.astgguf.json": {
+        "size": 18395,
+        "sha256": "9b0f203ebd87dd32bcd080a8ecdf8f629391571c75a638301e07906774aeed76"
+      }
+    },
+    "reference": {
+      "weights/reference-main.astgguf.safetensors.index.json": {
+        "size": 37129,
+        "sha256": "0ce403dae911a4bb24074a1a3cc042ccceef31e8a7f30a89b454e69d57c9b7d7"
+      },
+      "weights/reference-speech.astgguf.safetensors.index.json": {
+        "size": 42996,
+        "sha256": "0786bc8cd59dd5b1fbdcda17a588667285218431a24f9008012e4eee92694050"
+      },
+      "reference/qwen3_tts.astgguf.json": {
+        "size": 15912,
+        "sha256": "0e450030cddd1449eb1b17d2a04bebe5dcc3f7cea8df030fbeecde603e7371a0"
+      }
+    }
+  }
+}

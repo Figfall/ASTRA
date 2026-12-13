@@ -1,0 +1,36 @@
+/* Shelf details from the r39 base and glass layers. */
+.shelf-root {
+  grid-template-columns: minmax(0, 1fr);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "ASTRA Noto Sans SC", "ASTRA Source Han Sans CN", "Microsoft YaHei UI", sans-serif;
+}
+
+.shelf-main > * { min-width: 0; }
+.shelf-heading { height: 68px; }
+
+.shelf-root .resume-copy strong,
+.shelf-root .empty-shelf h2 { font-family: inherit; }
+
+.shelf-search::placeholder { color: var(--mute); }
+.shelf-search:focus { background: #fff; }
+.shelf-root .cover-button:focus-visible { outline: 2px solid var(--ios-focus); outline-offset: 4px; }
+.shelf-root .empty-shelf { padding: 0; }
+.shelf-root .book-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 216px)); }
+
+.shelf-root .window-controls { gap: 6px; }
+.shelf-root .window-controls .button {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.shelf-root .window-controls .icon { opacity: 1; }
+
+@media (width > 800px) {
+  .shelf-root .resume-symbol { height: 74px; }
+}
+
+@media (max-width: 800px) {
+  .shelf-heading h1 { white-space: nowrap; }
+}

@@ -1,0 +1,125 @@
+
+/* Preserve the lighthouse illustration and the native caption drag region. */
+.shelf-root:has(.library-welcome) .catalog-header { display:none }
+.shelf-root:has(.library-welcome) .catalog-scroll-frame { grid-row: 1 / -1 }
+.shelf-root:has(.library-welcome) .catalog-content { padding:0 0 20px }
+.shelf-root .library-welcome {
+  color:#152d50; width:min(1010px,96%); margin:clamp(20px,9vh,108px) auto 10px;
+  font: 14px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+.shelf-root .library-welcome .library-intro {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  background: #182e54 url("./astra-coast.svg") right center / auto 100% no-repeat;
+  border-radius:23px; min-height:clamp(230px,34vh,364px); color:white;
+  padding:38px clamp(36px,5vw,72px); box-shadow:0 18px 48px -28px #112e5dcc;
+}
+.shelf-root .library-welcome .welcome-version { font: 600 12px/1.4 "Segoe UI",sans-serif; letter-spacing:.22em; color:#bcd3f8; white-space:pre }
+.shelf-root .library-intro h2 { margin:16px 0 8px; font:600 clamp(30px,3vw,42px)/1.38 "Microsoft YaHei UI",sans-serif; color:white; letter-spacing:.025em }
+.shelf-root .library-intro p { margin:0; font-size:16px; color:#d2e3ff }
+.shelf-root .welcome-actions { display:flex; gap:12px; margin-top:30px }
+.shelf-root .library-welcome .welcome-actions .button {
+  min-height:43px; padding:0 20px; gap:8px; color:#1b3863; font-size:14px; font-weight:600;
+  background:#fff; border:1px solid #ffffff55; border-radius:11px; box-shadow:none;
+}
+.shelf-root .library-welcome .welcome-actions .button + .button { background:#d6e5ff1c; color:white; backdrop-filter:blur(14px) }
+.shelf-root .library-welcome .welcome-actions .button:hover { background:#dcecff; color:#142f5d }
+.shelf-root .library-welcome .welcome-actions .button .reading-icon { filter:none; width:19px; height:19px; color:inherit }
+.shelf-root .library-tour { display:grid; grid-template-columns:repeat(3,1fr); gap:4%; margin:clamp(24px,5vh,54px) 3% 28px }
+.shelf-root .library-tour > div { display:grid; grid-template-columns:34px 1fr; align-items:center; align-content:start }
+.shelf-root .library-tour svg.icon { color:#2256a5; width:23px; height:23px }
+.shelf-root .library-tour strong { font-size:16px }
+.shelf-root .library-tour p { grid-column:2; margin:7px 0 0; font-size:14px; color:#536682; text-wrap:pretty }
+.shelf-root .library-formats { border-top:1px solid #d2ddeb; padding-top:19px; margin:0 3%; color:#667691; font-size:12px; text-align:center }
+.shelf-root .shelf-heading .shelf-actions { gap:clamp(5px, .75vw, 16px); min-width:0 }
+.shelf-root .shelf-heading .shelf-actions .button:is(#shelf-fulltext,#shelf-notes,#shelf-folder-button) {
+  -webkit-app-region:no-drag; color:#304c74; gap:6px; font-size:13px; font-weight:550;
+  flex-shrink:0; background:transparent; border:0; padding-inline:9px; min-width:34px; height:36px; border-radius:10px;
+}
+.shelf-root .shelf-heading .shelf-actions .button:is(#shelf-fulltext,#shelf-notes,#shelf-folder-button):hover { background:#dce6f2; color:#123999 }
+.shelf-root .shelf-heading .shelf-actions .button .reading-icon { width:18px; height:18px; filter:none }
+.shelf-root .shelf-heading .shelf-actions .shelf-search-box { min-width:120px; max-width:clamp(165px,20vw,326px) }
+.shelf-root .shelf-heading .shelf-actions .shelf-search-box .shelf-search { width:100%; min-width:0 }
+#application .shelf-root .shelf-subheading .shelf-sort { display:flex; align-items:center; gap:8px }
+#application .shelf-root .shelf-subheading .shelf-sort select.field-select {
+  width:auto; min-width:100px; height:34px; min-height:32px; max-width:clamp(136px,16vw,236px);
+  padding-inline:13px 30px; font-size:13px; color:#344b6b; border-radius:10px;
+}
+#application .shelf-root .shelf-subheading .shelf-sort select.has-choice { color:#164cb8; background-color:#dae8ff; font-weight:600 }
+#application .shelf-root .shelf-sort .library-pager { display:flex; align-items:center; gap:5px; font-size:13px; color:#324e70; margin-right:5px }
+#application .shelf-root .library-pager .button { width:28px; min-width:28px; height:30px; padding:0; color:inherit; background:transparent }
+#application .shelf-root .library-pager .button:hover:enabled { background:#dbe5f4 }
+.library-pager input { width:46px; height:29px; padding:0; text-align:center; font:inherit; background:#ffffff90; border-radius:8px; border:1px solid #c7d6e6; color:#203653 }
+.library-pager input::-webkit-inner-spin-button { display:none }
+.shelf-root .book-card .shelf-fav { color:#ac6b05 }
+.shelf-root .book-card .shelf-done { color:#13724e }
+.shelf-root .book-card .shelf-notes-count { color:#2653ad }
+#popup .book-action-panel .organize-book { display:grid; gap:12px; border-block:1px solid #918fa52e; padding:12px 0 }
+#popup .book-action-panel .organize-book > div { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+#popup .book-action-panel .organize-book label { display:inline-flex; gap:6px; align-items:center; font-size:14px; white-space:nowrap; cursor:pointer }
+#popup .book-action-panel .organize-book input[type=checkbox] { appearance:auto; width:16px; height:16px; accent-color:#194abe; margin:0 }
+#popup .book-action-panel .organize-book input[type=text] { flex:1; width:100%; min-width:165px; font-size:14px; color:inherit; border:1px solid #849dc673; background:#8796ad10; border-radius:8px; padding:9px }
+#popup .book-action-panel .organize-book select { max-width:142px }
+#popup .book-action-panel .organize-book button { margin-left:auto }
+#popup .book-action-panel .organize-book [role=status] { flex:1; font-size:12px }
+#application .reader-heading #reader-notes-toggle { display:inline-flex; align-items:center; gap:6px; padding-inline:8px; width:auto; color:inherit; font-size:13px; -webkit-app-region:no-drag }
+#application .reader-heading #reader-notes-toggle .reading-icon { width:18px; height:18px }
+@media(max-width:1170px){
+ .shelf-root .shelf-heading .shelf-actions .button:is(#shelf-folder-button,#shelf-settings) { width:36px; padding:0; font-size:0; gap:0 }
+ .shelf-root .shelf-subheading:has(.library-pager) #shelf-listening-time { display:none }
+}
+@media(max-width:1040px){
+ .shelf-root .shelf-heading .shelf-actions .button:is(#shelf-fulltext,#shelf-notes,#shelf-folder-button) { width:36px; padding:0; font-size:0; gap:0 }
+ #application .shelf-root .shelf-subheading .shelf-sort { gap:4px }
+ #application .shelf-root .shelf-subheading .shelf-sort select.field-select { min-width:84px; max-width:105px; padding-inline-start:7px }
+ #application .reader-heading #reader-notes-toggle { font-size:0; width:34px; gap:0 }
+}
+@media(max-height:740px){
+ .shelf-root .library-welcome { margin-top:4vh }
+ .shelf-root .library-welcome .library-intro { padding-block:28px }
+ .shelf-root .library-tour { margin-block:24px }
+}
+@media(max-width:810px){
+ .shelf-root .library-tour { grid-template-columns:1fr; gap:14px }
+ .shelf-root .library-welcome .library-intro { background-position:70% center; background-image:linear-gradient(90deg,#182e54 5%,transparent),url("./astra-coast.svg") }
+ .shelf-root .library-welcome .welcome-actions .button { padding-inline:10px }
+ #application .shelf-root .shelf-subheading { flex-wrap:wrap }
+}
+
+@media (min-height:675px) {
+  .shelf-root .book-grid:has(> :nth-child(3)) .book-card .shelf-format {
+    display:block; color:#58718e; font:600 10px/16px "Segoe UI","Microsoft YaHei UI",sans-serif;
+    margin:1px 0 0; letter-spacing:.035em; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+  }
+  .shelf-root .book-grid:has(> :nth-child(3)) .book-card .shelf-format:has(.shelf-done) .shelf-notes-count { display:none }
+  .shelf-root .book-grid:has(> :nth-child(3)) .book-card .card-title { margin-top:1px }
+}
+@media(max-width:1250px) {
+  .shelf-root .shelf-subheading:has(.library-pager) #shelf-listening-time { display:none }
+}
+@media(min-width:1057px) and (max-width:1170px) {
+  .shelf-root .shelf-heading .shelf-actions .button#shelf-folder-button { min-width:34px }
+}
+@media(max-width:1170px) {
+  .shelf-root .shelf-heading .shelf-actions .button#shelf-folder-button { width:36px; padding:0; gap:0; font-size:0 }
+}
+@media(max-width:1040px) {
+  .shelf-root .shelf-heading .shelf-actions .button#shelf-fulltext,.shelf-root .shelf-heading .shelf-actions .button#shelf-notes { width:36px; padding:0; gap:0; font-size:0 }
+}
+@media(max-width:1300px) {
+ #application .shelf-root .shelf-subheading .shelf-sort select.field-select { max-width:165px }
+}
+@media(max-width:810px) {
+ #application .shelf-root .shelf-subheading .shelf-sort select.field-select { max-width:114px }
+}
+@media(max-height:720px) {
+ #application .shelf-root .catalog-header:has(.shelf-sort) { min-height:0 }
+}
+@media(max-width:1100px) {
+ #application .shelf-root .shelf-heading .shelf-actions .shelf-search-box { max-width:196px }
+}
+@media(max-width:900px) {
+ #application .shelf-root .shelf-heading .shelf-actions .shelf-search-box { max-width:160px }
+}
+@media(max-width:960px) {
+ #application .shelf-root .shelf-subheading .shelf-sort select.field-select { max-width:122px }
+}

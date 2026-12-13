@@ -1,0 +1,30 @@
+{
+  "name": "astra-independent",
+  "productName": "ASTRA",
+  "version": "2.16.0",
+  "private": true,
+  "description": "Independent Windows ebook and document reading workspace",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "test": "node --test tests/review-export.test.mjs tests/workspace-release.test.mjs tests/voice-reliability.test.cjs tests/qwen-runtime-receipt.test.mjs tests/source-batch.test.cjs tests/folder-import.test.mjs tests/notebook.test.mjs tests/library-search.test.mjs tests/document-formats.test.mjs tests/epub-compat.test.mjs tests/docx-title.test.mjs tests/archive-sources.test.mjs tests/rar-archive-sources.test.mjs tests/backup-references.test.cjs tests/source-registry.test.cjs tests/mobi-document.test.mjs tests/additional-documents.test.mjs tests/cbz-document.test.mjs tests/cbr-document.test.mjs tests/doc-document.test.mjs tests/djvu-document.test.mjs tests/xps-document.test.mjs tests/chm-document.test.mjs tests/import-utils.test.mjs tests/book-recognition.test.mjs tests/shelf-performance.test.mjs tests/reader-view-layout.test.mjs tests/render-queue.test.mjs tests/ocr-page-positions.test.mjs tests/positioned-page.test.mjs tests/image-page-deskew.test.mjs tests/search-excerpt.test.mjs tests/neural-languages.test.cjs tests/neural-transport.test.cjs tests/rapid-provider.test.cjs tests/ocr-dispatcher.test.mjs tests/speech-streams.test.cjs tests/services-translation.test.cjs tests/services-assets.test.cjs tests/positioned-translation.test.mjs tests/playback-latency.test.mjs tests/translation.test.mjs tests/whole-translation.test.mjs tests/whole-translation-source-cache.test.mjs tests/whole-translation-reader.test.mjs tests/comparison-scroll.test.mjs tests/retired-voices.test.mjs",
+    "test:formats": "node --test tests/document-formats.test.mjs tests/epub-compat.test.mjs tests/docx-title.test.mjs tests/archive-sources.test.mjs tests/rar-archive-sources.test.mjs tests/mobi-document.test.mjs tests/additional-documents.test.mjs tests/cbz-document.test.mjs tests/cbr-document.test.mjs tests/doc-document.test.mjs tests/djvu-document.test.mjs tests/xps-document.test.mjs tests/chm-document.test.mjs tests/import-utils.test.mjs"
+  },
+  "dependencies": {
+    "@chm-md/extract": "^0.3.0",
+    "@xenova/transformers": "2.17.2",
+    "djvujs-dist": "^0.5.4",
+    "fflate": "^0.8.2",
+    "node-unrar-js": "^2.0.2",
+    "onnxruntime-node": "1.14.0",
+    "pngjs": "^5.0.0",
+    "word-extractor": "^1.0.4"
+  },
+  "overrides": {
+    "protobufjs": "7.6.6",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "linkedom": "^0.18.15"
+  }
+}

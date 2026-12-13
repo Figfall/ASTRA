@@ -1,0 +1,5 @@
+# Keep the same bytes in Windows checkouts and the 2.16.0 source snapshot.
+* -text
+*.jpg binary
+*.ico binary
+*.png binary

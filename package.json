@@ -1,0 +1,25 @@
+{
+  "name": "astra-reader-desktop",
+  "productName": "ASTRA",
+  "private": true,
+  "version": "2.16.0",
+  "description": "ASTRA 星读 · Windows 桌面阅读与听书",
+  "license": "MIT",
+  "author": "lscylyq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lscylyq/ASTRA.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "scripts/entry.cjs",
+  "scripts": {
+    "setup": "npm ci --ignore-scripts --prefix resources/app && node scripts/prepare-vendor.mjs && node scripts/fetch-assets.mjs",
+    "start": "electron . --data-dir ./data",
+    "test": "npm test --prefix resources/app"
+  },
+  "devDependencies": {
+    "electron": "45.3.4"
+  }
+}

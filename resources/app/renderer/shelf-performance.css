@@ -1,0 +1,5 @@
+/* Skip off-screen card layout and paint while preserving scrollbar geometry. */
+.book-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 424px;
+}

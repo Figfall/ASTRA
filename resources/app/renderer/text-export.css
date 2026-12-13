@@ -1,0 +1,68 @@
+
+#text-export {
+  --te-line:#cbd7e8; --te-soft:#edf3fb; --te-muted:#586d8b; --te-action:#1748b2;
+  position:fixed; margin:auto; inset:0; padding:26px 28px 22px; width:min(540px, 94vw); max-height:84vh;
+  border-radius:22px; border:1px solid var(--te-line); box-shadow:0 26px 100px #07153038;
+  background:#fcfdff; color:#152c50; font:14px/1.65 "Microsoft YaHei UI", sans-serif; overflow:auto; -webkit-app-region:no-drag
+}
+#text-export[open] { display:grid; gap:14px }
+#text-export::backdrop { background:#0d214650; backdrop-filter:blur(8px) }
+#text-export h2 { font-size:21px; margin:0 }
+#text-export p { margin:0; color:var(--te-muted); overflow-wrap:anywhere }
+#text-export .te-title { margin-top:-10px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+#text-export fieldset { margin:0; padding:15px; border:0; background:var(--te-soft); border-radius:15px; display:grid; gap:14px; min-width:0 }
+#text-export fieldset label { display:flex; align-items:center; gap:6px; font-size:13px }
+#text-export .te-line, #text-export footer { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+#text-export footer { justify-content:flex-end }
+#text-export strong { margin-right:auto }
+#text-export :is(button,input,select) { padding:7px 12px; background:transparent; color:inherit; font:inherit; border:1px solid var(--te-line); border-radius:9px; cursor:pointer }
+#text-export button:hover { border-color:var(--te-action); color:var(--te-action) }
+#text-export .te-primary { color:#fff; background:var(--te-action); font-weight:600; border-color:transparent; padding-inline:19px }
+#text-export .te-primary:hover { color:#fff; filter:brightness(1.1) }
+#text-export input[type=number] { width:92px; cursor:text }
+#text-export input[type=checkbox] { height:16px; width:16px; appearance:auto; accent-color:var(--te-action) }
+#text-export select { margin-left:auto }
+#text-export progress { width:100%; height:7px; accent-color:var(--te-action) }
+#text-export .te-details:empty { display:none }
+#text-export .te-details p { font-size:13px; color:#ab6321 }
+#text-export pre { white-space:pre-wrap; word-break:break-word; user-select:text; max-height:21vh; overflow:auto; background:var(--te-soft); padding:15px; border-radius:12px; font:inherit; margin:5px 0 0 }
+#text-export [hidden] { display:none }
+body:has(.reader-root[data-theme=dark]) #text-export {
+  --te-line:#43506b; --te-soft:#283246; --te-muted:#b6c7df; --te-action:#3563d3;
+  color-scheme:dark; color:#edf3ff; background:#182033
+}
+
+#text-export.has-proof {
+  width:min(1000px,95vw); max-height:92vh; padding:21px 25px; gap:10px;
+  grid-template-columns:minmax(0,1fr)
+}
+#text-export.has-proof fieldset { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; align-items:center; padding:10px 16px }
+#text-export.has-proof fieldset .te-line { flex-wrap:nowrap }
+#text-export.has-proof fieldset .te-line:first-child { padding-right:18px }
+#text-export.has-proof fieldset:has(label:nth-of-type(2)) { grid-template-columns:1fr 1fr }
+#text-export.has-proof fieldset > label:only-of-type { grid-column:1 / -1 }
+#text-export.has-proof .te-nav { min-height:34px }
+#text-export.has-proof :is(select,input[type=number],button) { padding-block:5px }
+#text-export.has-proof .te-title { display:none }
+#text-export.has-proof > h2 { line-height:1.4 }
+#text-export.has-proof .te-details > p { max-height:39px; overflow:auto }
+#text-export.has-proof fieldset strong { margin-right:10px }
+#text-export.has-proof fieldset label { font-size:12px }
+#text-export.has-proof fieldset .te-line:nth-child(2) { flex:1 }
+#text-export.has-proof progress { display:none }
+#text-export.has-proof .te-details { display:grid; gap:10px; min-width:0 }
+#text-export .te-pass { font-size:13px; color:var(--te-muted); margin-right:auto }
+#text-export .te-line.te-nav input { width:76px }
+#text-export .te-line.te-nav button, #text-export .te-correct button { padding:4px 11px; font-size:13px }
+#text-export .te-proof { display:flex; height:clamp(165px,calc(92vh - 399px),540px); gap:14px }
+#text-export .te-proof > * { min-width:0; flex:1; overflow:auto; border-radius:12px; border:1px solid var(--te-line); background:var(--te-soft) }
+#text-export .te-original { text-align:center }
+#text-export .te-original img { display:block; width:100%; height:auto; cursor:zoom-in; max-width:none }
+#text-export .te-original img.enlarged { width:185%; cursor:zoom-out }
+#text-export .te-proof textarea { font:16px/1.8 "Microsoft YaHei UI",sans-serif; color:inherit; resize:none; padding:16px; user-select:text }
+#text-export .te-correct span { flex:1; color:var(--te-muted); font-size:13px }
+#text-export button:disabled { opacity:.48; cursor:default }
+@media(max-height:800px) {
+ #text-export.has-proof { max-height:95vh; gap:7px; padding-block:15px }
+ #text-export.has-proof .te-proof { height:clamp(160px,calc(95vh - 368px),420px) }
+}

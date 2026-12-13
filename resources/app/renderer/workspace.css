@@ -1,0 +1,247 @@
+/* Keep field and full-text search adjacent, and pair the two import actions. */
+#application .shelf-root .shelf-heading .shelf-actions {
+  --tool-gap: clamp(6px, 1vw, 16px);
+  gap: var(--tool-gap);
+  & :is(#shelf-folder-button, #shelf-settings) {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  & #shelf-folder-button {
+    margin-inline-end: calc(-1 * var(--tool-gap) + 1px);
+    background: #e0e9f8;
+    color: #183f87;
+    border-radius: 10px 2px 2px 10px;
+    width: 40px;
+  }
+  & #shelf-folder-button:hover { background: #d3e0f5; }
+  & #shelf-folder-button + #shelf-import-button { border-radius: 2px 10px 10px 2px; }
+  & .shelf-search-box {
+    width: clamp(160px, 21vw, 310px);
+    max-width: 23vw;
+    margin-inline-end: calc(-1 * var(--tool-gap));
+    & .shelf-search { border-radius: 10px 0 0 10px; background-color: #fff; }
+  }
+  & #shelf-fulltext {
+    border-radius: 0 10px 10px 0;
+    background: white;
+    color: #214a8b;
+    padding-inline: 12px;
+    position: relative;
+    &::before { content:""; position:absolute; left:0; height:18px; border-left:1px solid #d3dfef; }
+    &:hover { background:#f5f9ff; }
+  }
+  @media(max-width:1040px) {
+    & #shelf-fulltext { padding: 0; }
+    & .shelf-search-box { width: 162px; }
+  }
+}
+#application .shelf-root .shelf-subheading .shelf-sort {
+  gap: 4px;
+  & select.field-select {
+    background-color: rgb(255 255 255 / .72);
+    &:hover { background-color:white; }
+  }
+}
+@media (min-width: 960px) and (min-height: 675px) {
+  .shelf-root .book-grid:not([data-spread]) .book-card {
+    background: rgb(255 255 255 / .72);
+    border-radius: 13px;
+    & > .book-card-info { width: calc(100% - 22px); }
+    & .title-button { overflow-wrap: anywhere; word-break:normal; }
+  }
+}
+@layer astra-focus {
+  @media (forced-colors:none) {
+    #application .shelf-root .book-card:has(.title-button:focus-visible) {
+      outline: 2px solid #416dcb !important;
+      outline-offset: -2px;
+      background-color: #f5f9ff;
+    }
+  }
+}
+
+/* In a two-page view the columns share the same spine and header line. */
+@media (forced-colors:none) {
+  #application .reader-root:not([data-theme="e-ink"]) {
+    --control-surface: rgb(255 255 255 / .08);
+    --control-rule: rgb(202 218 250 / .16);
+    --column-ink: #b2c7e7;
+    &:not([data-theme=black],[data-theme=night]) {
+      --control-surface: #fff;
+      --control-rule: #dfe5ee;
+      --column-ink: #47617f;
+      --reader-selection: #dce8fc;
+    }
+    & .reader-heading :is(.reader-mode-controls,.reader-tool-actions) {
+      background-color: var(--control-surface);
+      --tools-corner: 999px;
+      --tab-lift: 1.065;
+      --tab-rise: 1.30;
+      --tab-rest: var(--reader-selection, color-mix(in srgb, var(--lens-ink) 11%, var(--control-surface)));
+      --tools-inset: 3px;
+      --tools-inner: calc(var(--tools-corner) - var(--tools-inset));
+      border-radius: var(--tools-corner);
+      box-shadow: inset 0 0 0 1px var(--control-rule);
+      padding: var(--tools-inset);
+      gap: 2px;
+      overflow: visible;
+      & > :is(button.button,select.field-select,#reader-view,#exit-compare) {
+        border-radius: var(--tools-inner);
+      }
+      @media (prefers-reduced-transparency: no-preference) {
+        &.astra-rail > :is(button.button,#reader-view,#exit-compare):enabled {
+          background-color: transparent;
+          box-shadow: none;
+        }
+        &.astra-rail > :is(button.button,#reader-view,#exit-compare):enabled:is(:hover,:active) {
+          color: var(--lens-ink);
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        & > :is(#reader-view,#exit-compare):enabled:hover {
+          background: color-mix(in srgb, var(--column-ink) 11%, transparent);
+        }
+      }
+    }
+    & .reader-heading .reader-mode-controls:not([hidden]) + .reader-tool-actions { margin-inline-start: 10px; }
+    & .reader-tool-actions .button:is([aria-pressed=true],[aria-expanded=true]) {
+      background-color: rgb(99 149 253 / .16);
+      border-radius: var(--tools-inner);
+    }
+    & .reader-brand > .reader-whole-translation {
+      border: 0; background: rgb(96 136 194 / .10); padding: 3px 9px; border-radius: 6px;
+    }
+    & .reader-brand #reader-whole-translation-label { color: var(--column-ink); font-weight: 520; }
+    & .reader-main > .reading-stage.has-comparison {
+      position: relative;
+      & > .comparison-pane-labels > span {
+        background: transparent;
+        color: var(--column-ink);
+        border-radius: 0;
+        font-size: 12px;
+        border: 0;
+        box-shadow: inset 0 -1px var(--control-rule);
+        justify-content: center;
+        letter-spacing: .05em;
+      }
+      &::after {
+        content: ""; position: absolute; top: 8px; bottom: 8px;
+        inset-inline-start: 50%; width: 1px; background: var(--control-rule); pointer-events: none;
+      }
+    }
+    @media(min-width: 980px) {
+      &[data-view=compare] .page-navigation {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+        align-items: center;
+        & .page-controls { grid-column: 2; grid-row: 1; justify-self: center; }
+        & .page-end-tools { grid-column: 3; grid-row: 1; justify-self: end; }
+        & #return-playback { width: 34px; font-size: 0; gap: 0; padding: 0; justify-content: center; }
+      }
+    }
+  }
+}
+#application .reader-root .reader-heading #exit-compare,
+#application .reader-root .page-navigation #copy-spatial-page {
+  inline-size: 34px; min-inline-size: 32px; padding: 0; gap: 0; justify-content: center;
+}
+
+/* Both screens share the same silhouette, even without transparency. */
+#application :is(.reader-root, .shelf-root) > .reader-footer {
+  border-radius: 999px;
+}
+@media (min-width: 481px) and (max-width: 899px) {
+  #application .reader-root > .reader-footer { --dock-inset: clamp(30px, 5vw, 42px); }
+}
+/* Let the paper and the player use the same edges. The range keeps its
+   full hit area even though its visible track is only a few pixels tall. */
+@media (min-width: 900px) and (min-height: 650px) {
+  #application :is(.reader-root, .shelf-root) {
+    --astra-player-height: 86px;
+    & > .reader-footer {
+      --dock-inset: clamp(39px, 3.3vw, 52px);
+      --dock-row: 51px;
+      --dock-button: 42px;
+      --dock-cover: 32px;
+      & .playback-progress { margin-block: 2px 0; }
+      & .transport-settings { gap: 4px; margin-inline-end: -6px; }
+      & #player-settings-toggle { min-width: 36px; width: 36px; padding: 0; gap: 0; font-size: 0; }
+      & .player-book-title { max-width: 310px; }
+    }
+  }
+  #application .shelf-root.has-player > .reader-footer {
+    width: calc(100% - 8vw - 10px);
+    margin-inline: 4vw auto;
+    --progress-track: #d3dfec;
+    /* Compensate half the shelf scrollbar gutter when switching surfaces. */
+    & .transport-main { position: relative; left: 5px; }
+  }
+  @media (forced-colors: none) {
+    #application .reader-root[data-theme=light] > .reader-footer {
+      background: rgb(255 255 255 / .95);
+      box-shadow: 0 3px 15px #1a314b0c;
+      border-color: #dae3ef;
+    }
+  }
+}
+/* The grid scrolls behind the dock. Only refract the live backdrop. */
+@media (min-height:521px) and (forced-colors:none) and (prefers-reduced-transparency:no-preference) {
+  #application .shelf-root.has-player > .reader-footer {
+    --liquid-optics-blur: 2.35;
+    --dock-inset: clamp(39px, 3.3vw, 52px);
+    --progress-track: #8397b5;
+    background:
+      linear-gradient(90deg, transparent, #ffffff36 7%, #ffffff40 18%, transparent 32%, transparent 67%, #ffffff51 83%, #ffffff44 94%, transparent),
+      linear-gradient(180deg, #ffffff77, #fcfdff98 16%, #fbfcff9a 81%, #ffffff74);
+    border-color: rgb(255 255 255 / .84);
+    box-shadow: inset 0 1px 0 #ffffffed, inset 0 -1px 0 #ffffffa6,
+      inset 0 0 2px 1px #ffffff52, 0 0 0 .6px #27394920, 0 3px 12px #293d5412;
+    backdrop-filter: var(--liquid-optics-filter, blur(8px) saturate(1.12));
+  }
+}
+
+#application #reader-appearance .appearance-theme[data-paper=night] {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  & .appearance-theme-preview { height:auto; }
+}
+@media(forced-colors:none) {
+  #application .reader-root[data-theme=night] :is(.pdf-surface, #reading-stage) canvas {
+    filter: brightness(.78);
+  }
+}
+@media (forced-colors:none) {
+  #application .reader-root[data-theme=night] {
+    color-scheme: dark;
+    & :is(.reader-tool-popover,.playback-popover,#reader-appearance,.sentence-menu,.reader-find-results) {
+      --panel-well: #354154;
+      background: #293445;
+      color: #e3eaf6;
+      border-color: #526077;
+    }
+    & .sentence-menu .button:hover { background: #3e5271; color: #fff; }
+    & #reader-navigation .tabs { background: #232c3a; border-color: #46526a; }
+    & #reader-navigation .tabs > [role=tab] { color: #cbd7eb; }
+    & #reader-navigation .tabs > [aria-selected=true] { background: #405779; color: white; }
+    & .reader-footer .transport-settings #playback-rate { color: #bdd6ff; }
+    & .reader-footer #play-button:not(:disabled) { background-color: #335fbc; }
+  }
+}
+@media (forced-colors: none) {
+  #application .reader-root[data-theme=night] .reader-popover.playback-popover {
+    & :is(h2,.playback-option,.playback-status,.playback-mixed) { color: #deebff; }
+    & :is(.playback-countdown,.playback-volume output,.playback-reading small) { color:#b4d3ff; }
+    & .playback-status[data-unavailable] { color:#ffc4ad; }
+    & :is(.playback-reading,.playback-volume,.playback-timer) { background: #354154; }
+    & .field-select, & .playback-footer .button:not(:disabled) { background-color:#242f41; color:#e1eaff; }
+    & .playback-footer .button:hover:not(:disabled) { background-color:#693e4a; }
+  }
+}

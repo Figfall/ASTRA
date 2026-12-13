@@ -1,0 +1,195 @@
+/* ASTRA UI normalization: shared measurements before component-specific rules. */
+/* Iteration 1: layout, empty states and shared spacing foundations. */
+:root {
+  --ui-control-height: 36px;
+  --ui-control-radius: 12px;
+  --ui-panel-radius: 22px;
+  --ui-border: rgba(255, 255, 255, .56);
+  --ui-surface: rgba(255, 255, 255, .28);
+  --ui-surface-hover: rgba(255, 255, 255, .56);
+  --ui-icon-size: 16px;
+  --ui-panel-shadow: 0 12px 32px rgba(38, 55, 96, .12), inset 0 1px 0 rgba(255, 255, 255, .72);
+}
+
+/* Iteration 2: one button language across shelf, reader and native-window controls. */
+.shelf-actions .button,
+.resume-actions .button,
+.reader-root .reader-heading .button {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  gap: 6px;
+  border-radius: var(--ui-control-radius);
+  padding-inline: 14px;
+}
+.shelf-actions .button:not(.primary),
+.resume-actions .button:not(.primary),
+.reader-tools > .button:not(.primary),
+.reader-brand > .button:not(.primary) {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+}
+.shelf-actions .button:hover:not(:disabled),
+.resume-actions .button:hover:not(:disabled),
+.reader-tools > .button:hover:not(:disabled),
+.reader-brand > .button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, .74);
+  background: var(--ui-surface-hover);
+  color: var(--ios-blue);
+}
+.button.primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 12px rgba(0, 47, 167, .18); }
+.button.primary:hover:not(:disabled) { background: #003bbb; }
+.button.outline { border-color: var(--ui-border); background: var(--ui-surface); }
+.button .icon, .button .reading-icon { width: var(--ui-icon-size); height: var(--ui-icon-size); }
+.reader-tools .button.icon-only,
+.page-controls .button.icon-only { width: var(--ui-control-height); min-width: var(--ui-control-height); padding: 0; }
+.window-controls .button,
+.reader-window-bar .window-controls .button { border-radius: 9px; }
+.window-controls .button .icon,
+.window-controls .button .reading-icon { width: 13px; height: 13px; }
+
+/* Window icons stay borderless until hovered. */
+.window-controls .button,
+.reader-window-bar .window-controls .button {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.window-controls .button:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgba(255, 255, 255, .32);
+}
+.window-controls .window-close:hover:not(:disabled) {
+  border-color: #bc263c;
+  background: #bc263c;
+}
+
+/* Iteration 3: quieter shelf cards, consistent radii and lighter cover depth. */
+.shelf-resume {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  box-shadow: var(--ui-panel-shadow);
+}
+.shelf-resume::before { content: none; }
+.resume-symbol {
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: var(--ui-control-radius);
+  background: var(--ios-blue);
+  box-shadow: 0 6px 14px rgba(0, 47, 167, .16);
+}
+.resume-actions { gap: 10px; }
+.sidebar { border-radius: var(--ui-panel-radius); }
+.shelf-search, .shelf-sort select { border-radius: var(--ui-control-radius); }
+.book-grid { gap: 22px; }
+.book-card {
+  padding: 10px 10px 12px;
+  border-color: var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: rgba(255, 255, 255, .3);
+  box-shadow: 0 6px 18px rgba(38, 55, 96, .08);
+}
+.book-card:hover { border-color: rgba(255, 255, 255, .82); box-shadow: 0 12px 28px rgba(38, 55, 96, .12); }
+.cover-button { border-radius: 14px; box-shadow: 0 4px 12px rgba(21, 29, 52, .1); }
+.cover-button:hover { box-shadow: 0 6px 16px rgba(0, 47, 167, .14); }
+.book-card .cover-sheet { border-radius: 10px; box-shadow: -6px 6px 0 var(--cover-middle, var(--blue)); }
+.book-card.cover-blue .cover-sheet, .cover-blue .cover-sheet { box-shadow: -6px 6px 0 rgba(255, 255, 255, .72); }
+.card-title { margin-top: 10px; }
+.card-title .button { width: 30px; height: 30px; min-height: 30px; border-radius: 9px; }
+.book-metadata { font-family: inherit; font-size: 12px; line-height: 18px; }
+.book-progress { height: 3px; border-radius: 2px; overflow: hidden; }
+.empty-shelf { border-color: var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-surface); }
+
+/* Iteration 4: shared reader panels, menus and dialog structure. */
+:root { --ui-menu-radius: 16px; }
+.reader-root .reader-heading { border-radius: var(--ui-panel-radius); }
+.reader-root[data-theme] #reader-navigation,
+.reader-root[data-theme] #reader-appearance,
+.reader-popover,
+dialog {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  box-shadow: var(--ui-panel-shadow);
+}
+.reader-popover { border-radius: var(--ui-menu-radius); }
+.reader-panel-title { margin-bottom: 12px; }
+.reader-panel-title h2 { font-size: 18px; font-weight: 600; line-height: 24px; }
+.reader-panel-title .button { width: 30px; height: 30px; min-height: 30px; border-radius: 9px; }
+.reader-nav-list li > .button:first-child { min-height: 36px; border-radius: 10px; padding: 6px 10px; }
+.reader-nav-details { margin-top: 10px; padding-top: 10px; border-top-color: rgba(85, 100, 125, .14); }
+.reader-find-row { border: 1px solid var(--ui-border); border-radius: var(--ui-control-radius); background: var(--ui-surface); }
+.page-navigation { border-radius: var(--ui-control-radius); }
+.page-end-tools .field-select { border-color: var(--ui-border); background: var(--ui-surface); }
+.reader-tool-popover { padding: 6px; }
+.reader-tool-popover .button { height: 34px; border-radius: 10px; padding-inline: 10px; }
+dialog { padding: 22px; }
+.popup-panel { gap: 14px; }
+.popup-actions { padding-top: 14px; border-top: 1px solid rgba(85, 100, 125, .12); }
+
+/* Iteration 5: consistent form controls and playback hierarchy. */
+.appearance-scroll .field-select,
+.playback-popover .field-select,
+.settings-panel .field-select {
+  height: var(--ui-control-height);
+  min-height: var(--ui-control-height);
+  border-color: var(--ui-border);
+  border-radius: var(--ui-control-radius);
+  background-color: var(--ui-surface);
+  padding: 5px 28px 5px 10px;
+}
+.appearance-scroll .spin-field {
+  height: var(--ui-control-height);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-control-radius);
+  background: var(--ui-surface);
+}
+.appearance-scroll .spin-field input { height: 34px; border: 0; background: transparent; }
+.reader-page-meter .spin-field input[type="number"] { height: 23px; line-height: 23px; }
+.setting-card, .appearance-scroll .setting-card, .settings-panel .setting-card {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-menu-radius);
+  background: rgba(255, 255, 255, .22);
+  box-shadow: none;
+}
+.reader-footer { border-color: var(--ui-border); border-radius: var(--ui-panel-radius); box-shadow: var(--ui-panel-shadow); }
+:is(.reader-root, .shelf-root) .transport-main { gap: 10px; }
+:is(.reader-root, .shelf-root) .transport-main .button.icon-only:not(.play-button) {
+  width: 40px; height: 40px; min-height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ios-secondary);
+}
+:is(.reader-root, .shelf-root) .transport-main .button.icon-only:not(.play-button) .reading-icon,
+:is(.reader-root, .shelf-root) .transport-main .button.icon-only:not(.play-button) .icon { width: 20px; height: 20px; }
+:is(.reader-root, .shelf-root) .transport-main .button.icon-only:not(.play-button):hover:not(:disabled) {
+  background: rgba(255, 255, 255, .38); color: var(--ios-blue);
+}
+.transport-main .play-button { border-radius: 50%; }
+.transport-settings .button,
+.transport-settings .field-select { height: var(--ui-control-height); min-height: var(--ui-control-height); border-radius: var(--ui-control-radius); }
+.player-cover-button, .small-cover { border-radius: 10px; }
+.now-reading { gap: 12px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --ui-border: #c7d0e2; --ui-surface: #f2f5fb; --ui-surface-hover: #fff; }
+}
+@media (forced-colors: active) {
+  :root { --ui-border: CanvasText; --ui-surface: Canvas; --ui-surface-hover: Highlight; }
+  .window-controls .button { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+}
+
+/* Form borders need blue-gray contrast on pale glass; panel borders stay white. */
+:root { --ui-control-border: rgba(105, 125, 165, .24); }
+.appearance-scroll .field-select,
+.playback-popover .field-select,
+.settings-panel .field-select,
+.reader-tools .field-select,
+.page-end-tools .field-select,
+.spin-field {
+  border-color: var(--ui-control-border);
+  background-color: rgba(255, 255, 255, .34);
+  color: var(--ios-label);
+}
+.appearance-scroll .field-select:hover,
+.playback-popover .field-select:hover,
+.settings-panel .field-select:hover,
+.spin-field:hover { border-color: rgba(0, 47, 167, .34); }
+
+/* Keep the cover and book metadata clear of the player's bottom edge. */
+.reader-root .now-reading { padding-bottom: 8px; }

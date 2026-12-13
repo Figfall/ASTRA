@@ -1,0 +1,47 @@
+/* 20261116 shelf, covers and integrated-titlebar alignment. */
+.cover-txt { background: var(--cover-base, #111820); }
+.cover-sheet { color: var(--cover-ink, var(--ink)); background-color: var(--cover-paper, #fff); box-shadow: -14px 12px var(--cover-middle, var(--blue)); }
+.cover-sheet i { background-color: var(--cover-ink, var(--ink)); }
+.cover-sheet strong, .cover-sheet > span { color: var(--cover-ink, var(--ink)); }
+.now-reading .cover-sheet .icon { visibility: hidden; }
+.book-card .cover-txt { height: 214px; background: var(--cover-base, #0d1015); }
+.reader-root .now-reading .cover-sheet { background-color: var(--cover-paper, #fff); box-shadow: -2.73px 3.52px var(--cover-middle, var(--blue)); }
+
+.shelf-root { --rail-width: 190px; --catalog-gap: 38px; background: url('./brand/studio-backdrop.png') center / cover no-repeat; }
+.shelf-heading { height: 65px; }
+.window-controls .button { width: 42px; height: 34px; border-radius: 6px; }
+.shelf-search { height: 38px; }
+.shelf-sort select { height: 32px; }
+.shelf-subheading { margin-top: 16px; }
+.shelf-resume { min-height: 112px; }
+.book-metadata { font-size: 11px; }
+.empty-shelf {
+  width: 100%; height: 310px; margin: 3px auto 0; transform: none; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .66); border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(247, 248, 252, .60)); backdrop-filter: blur(10px);
+}
+.empty-shelf > .icon { width: 46px; height: 46px; opacity: .2; margin-bottom: 14px; }
+
+.shelf-root > .reader-footer {
+  background: linear-gradient(180deg, rgba(255, 255, 253, .89), rgba(226, 235, 250, .68));
+  border-top: 1px solid rgba(255, 255, 255, .96); backdrop-filter: blur(10px);
+}
+.shelf-root .transport { height: 80px; padding: 0 18px 8px; gap: 12px; }
+.shelf-root .now-reading { gap: 8px; }
+.shelf-root .player-cover-button { flex: 0 0 52px; height: 66px; margin-left: 0; display: flex; align-items: center; justify-content: center; }
+.shelf-root .now-reading .cover-txt, .shelf-root .small-cover { position: relative; width: 42px; height: 64px; padding: 0; }
+.shelf-root .now-reading .cover-sheet { position: absolute; left: 13%; top: 5.5%; width: 82%; height: 86.5%; padding: 0; border-radius: 5px; }
+.shelf-root .player-book-title { height: 58px; padding-inline: 10px; }
+.shelf-root .now-reading b { font-size: 14px; font-weight: 600; line-height: 21px; }
+.shelf-root .transport-main { width: 154px; height: 66px; gap: 14px; }
+
+.shelf-resume {
+  border-color: rgba(255, 255, 255, .61); border-top-color: rgba(255, 255, 255, .98);
+  background: linear-gradient(108deg, rgba(255, 255, 255, .75), rgba(241, 246, 255, .49));
+}
+.resume-symbol { width: 51px; height: 76px; }
+.resume-copy strong { font-weight: 600; }
+
+.shelf-resume { border: 1px solid #fffffff2; background: linear-gradient(108deg, #ffffffb8, #ffffff55 100%); }
+.resume-symbol { width: 50px; height: 76px; }
+.resume-copy strong { font-weight: 750; }
